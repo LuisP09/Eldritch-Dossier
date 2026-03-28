@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eldritch Dossier — Compendio Enciclopédico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --void:#04060a;
+  --abyss:#080c12;
+  --deep:#0d1420;
+  --murk:#121a26;
+  --shadow:#1a2436;
+  --dim:#253348;
+  --mist:#3a4d66;
+  --fog:#5a7299;
+  --pale:#8aa4c8;
+  --silver:#b8cce0;
+  --ghost:#d4e4f0;
+  --ichor:#00e5ff;
+  --ichor2:#00b8cc;
+  --blood:#8b1a1a;
+  --rust:#b34a2a;
+  --ember:#d4691e;
+  --gold:#c9963a;
+  --gold2:#e8b84b;
+  --teal:#0d7a7a;
+  --teal2:#0fa8a8;
+  --glow-cyan:0 0 20px rgba(0,229,255,.35),0 0 60px rgba(0,229,255,.12);
+  --glow-gold:0 0 20px rgba(201,150,58,.4),0 0 50px rgba(201,150,58,.15);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Crimson Pro',serif;
+  background:var(--void);
+  color:var(--silver);
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:crosshair;
+}
+
+/* ── GRAIN OVERLAY ─────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.6;
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* ── TENTACLE BG PATTERN ────────────────────────── */
+body::after{
+  content:'';
+  position:fixed;top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 30%, rgba(0,100,120,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(80,20,0,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 50% 50%, rgba(0,0,0,.4) 0%, transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HEADER ─────────────────────────────────────── */
+header{
+  position:relative;z-index:10;
+  text-align:center;
+  padding:56px 40px 40px;
+  border-bottom:1px solid rgba(0,229,255,.08);
+  background:linear-gradient(180deg, rgba(0,10,20,.9) 0%, transparent 100%);
+}
+
+.logo-sigil{
+  width:80px;height:80px;
+  margin:0 auto 20px;
+  position:relative;
+}
+.logo-sigil svg{
+  width:100%;height:100%;
+  filter:drop-shadow(var(--glow-cyan));
+  animation:sigil-rotate 20s linear infinite;
+}
+@keyframes sigil-rotate{
+  to{transform:rotate(360deg)}
+}
+
+h1.title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(28px,5vw,58px);
+  font-weight:700;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--ichor);
+  text-shadow:var(--glow-cyan);
+  margin-bottom:8px;
+  animation:flicker-in 1.5s ease forwards;
+}
+@keyframes flicker-in{
+  0%{opacity:0;letter-spacing:20px}
+  60%{opacity:.8}
+  80%{opacity:.4}
+  100%{opacity:1;letter-spacing:4px}
+}
+
+.subtitle{
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--fog);
+  letter-spacing:2px;
+  margin-bottom:24px;
+}
+
+.sync-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,229,255,.06);
+  border:1px solid rgba(0,229,255,.15);
+  border-radius:4px;
+  padding:5px 14px;
+  font-size:12px;
+  font-family:'Cinzel',serif;
+  color:var(--pale);
+  letter-spacing:.5px;
+}
+.sync-dot{
+  width:6px;height:6px;
+  background:var(--teal2);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--teal2);
+  animation:pulse-sync 2s ease-in-out infinite;
+}
+@keyframes pulse-sync{
+  0%,100%{opacity:1}50%{opacity:.3}
+}
+
+/* ── NAV BAR ─────────────────────────────────────── */
+.nav-bar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(4,6,10,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,229,255,.06);
+  padding:12px 40px;
+  display:flex;align-items:center;gap:16px;
+  flex-wrap:wrap;
+}
+
+.nav-btn{
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:8px 20px;
+  border-radius:2px;
+  cursor:pointer;
+  transition:all .2s;
+  border:none;
+}
+.nav-btn-primary{
+  background:rgba(0,229,255,.1);
+  border:1px solid rgba(0,229,255,.3);
+  color:var(--ichor);
+}
+.nav-btn-primary:hover{
+  background:rgba(0,229,255,.2);
+  box-shadow:var(--glow-cyan);
+}
+.nav-btn-secondary{
+  background:rgba(201,150,58,.08);
+  border:1px solid rgba(201,150,58,.25);
+  color:var(--gold);
+}
+.nav-btn-secondary:hover{
+  background:rgba(201,150,58,.15);
+  box-shadow:var(--glow-gold);
+}
+
+/* Chat toggle button */
+.chat-toggle-btn{
+  margin-left:auto;
+  background:linear-gradient(135deg,rgba(0,100,120,.2),rgba(0,60,80,.1));
+  border:1px solid rgba(0,229,255,.25);
+  color:var(--ichor);
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:8px 20px;
+  border-radius:2px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  transition:all .2s;
+  position:relative;
+}
+.chat-toggle-btn:hover{
+  background:rgba(0,229,255,.15);
+  box-shadow:var(--glow-cyan);
+}
+.chat-pulse{
+  width:8px;height:8px;
+  background:var(--ichor);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--ichor);
+  animation:pulse-sync .8s ease-in-out infinite;
+}
+.chat-badge{
+  display:none;
+  position:absolute;top:-6px;right:-6px;
+  background:var(--ember);
+  color:#fff;
+  font-size:9px;
+  width:16px;height:16px;
+  border-radius:50%;
+  align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;
+}
+.chat-badge.show{display:flex}
+
+/* Search & filters */
+.search-box{
+  flex:1;min-width:200px;max-width:320px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(0,229,255,.1);
+  border-radius:2px;
+  padding:8px 14px 8px 36px;
+  font-family:'Crimson Pro',serif;
+  font-size:14px;
+  color:var(--silver);
+  outline:none;
+  transition:border-color .2s;
+  position:relative;
+}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:320px;}
+.search-icon{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  font-size:14px;opacity:.4;pointer-events:none;
+}
+.search-box::placeholder{color:var(--mist)}
+.search-box:focus{border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.03)}
+
+select.filter-select{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:2px;
+  padding:8px 12px;
+  font-family:'Crimson Pro',serif;
+  font-size:13px;
+  color:var(--pale);
+  outline:none;
+  cursor:pointer;
+}
+
+/* ── MAIN LAYOUT ─────────────────────────────────── */
+.main-layout{
+  display:flex;
+  position:relative;
+  min-height:calc(100vh - 160px);
+}
+
+/* ── CREATURE GRID ───────────────────────────────── */
+.grid-section{
+  flex:1;
+  padding:40px;
+  transition:margin-right .35s cubic-bezier(.4,0,.2,1);
+}
+.grid-section.chat-open{
+  margin-right:420px;
+}
+
+.section-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:28px;
+}
+.section-header h2{
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--fog);
+}
+.section-header::after{
+  content:'';flex:1;
+  height:1px;
+  background:linear-gradient(90deg,rgba(0,229,255,.15),transparent);
+}
+
+.creatures-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:20px;
+}
+
+/* ── CREATURE CARD ───────────────────────────────── */
+.card{
+  background:var(--murk);
+  border:1px solid rgba(0,229,255,.07);
+  border-radius:4px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  position:relative;
+  animation:card-appear .4s ease both;
+}
+@keyframes card-appear{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(0,229,255,.25);
+  box-shadow:0 8px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,229,255,.1);
+}
+.card::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85) 100%);
+  z-index:1;pointer-events:none;
+}
+
+.card-img{
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.8) brightness(.85);
+  transition:filter .3s,transform .3s;
+}
+.card:hover .card-img{
+  filter:saturate(1) brightness(1);
+  transform:scale(1.04);
+}
+
+.danger-ribbon{
+  position:absolute;top:10px;right:10px;z-index:2;
+  font-family:'Cinzel',serif;
+  font-size:9px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:2px;
+  border:1px solid currentColor;
+}
+.danger-bajo    {color:#3dd68c;border-color:rgba(61,214,140,.4);background:rgba(61,214,140,.1)}
+.danger-medio   {color:var(--gold2);border-color:rgba(232,184,75,.4);background:rgba(232,184,75,.1)}
+.danger-alto    {color:var(--ember);border-color:rgba(212,105,30,.4);background:rgba(212,105,30,.1)}
+.danger-extremo {color:#e85555;border-color:rgba(232,85,85,.4);background:rgba(232,85,85,.12)}
+.danger-muy-alto{color:#cc3333;border-color:rgba(204,51,51,.5);background:rgba(204,51,51,.15)}
+.danger-absoluto{color:#ff1744;border-color:rgba(255,23,68,.6);background:rgba(255,23,68,.18);box-shadow:0 0 8px rgba(255,23,68,.3)}
+
+.card-body{
+  position:absolute;bottom:0;left:0;right:0;
+  z-index:2;
+  padding:14px 16px;
+}
+.card-name{
+  font-family:'Cinzel',serif;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ghost);
+  line-height:1.3;
+  margin-bottom:4px;
+}
+.card-origin{
+  font-size:11px;
+  color:var(--fog);
+  font-style:italic;
+}
+
+/* ── CHAT PANEL ──────────────────────────────────── */
+.chat-panel{
+  position:fixed;
+  top:0;right:0;
+  width:420px;height:100vh;
+  background:var(--abyss);
+  border-left:1px solid rgba(0,229,255,.12);
+  display:flex;flex-direction:column;
+  z-index:200;
+  transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-20px 0 60px rgba(0,0,0,.6);
+}
+.chat-panel.open{
+  transform:translateX(0);
+}
+
+/* Chat header */
+.chat-header{
+  padding:20px 20px 16px;
+  border-bottom:1px solid rgba(0,229,255,.08);
+  background:rgba(0,10,20,.6);
+  flex-shrink:0;
+}
+.chat-header-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+}
+.chat-title{
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--ichor);
+  text-shadow:0 0 12px rgba(0,229,255,.5);
+}
+.chat-close{
+  background:none;border:none;cursor:pointer;
+  color:var(--fog);font-size:18px;
+  transition:color .2s;padding:2px 6px;
+}
+.chat-close:hover{color:var(--ichor)}
+
+/* Session */
+.session-strip{
+  display:flex;align-items:center;gap:10px;
+}
+.session-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--blood));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:11px;font-weight:600;
+  color:var(--ghost);flex-shrink:0;
+  border:1px solid rgba(0,229,255,.3);
+  box-shadow:0 0 8px rgba(0,229,255,.2);
+}
+.session-info{font-size:12px;color:var(--fog)}
+.session-info strong{color:var(--pale);font-weight:500}
+.session-id{font-size:10px;color:var(--dim);font-family:'Cinzel',serif;letter-spacing:.5px}
+
+/* Messages */
+.chat-messages{
+  flex:1;overflow-y:auto;
+  padding:18px 16px;
+  display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--shadow) transparent;
+}
+.chat-messages::-webkit-scrollbar{width:3px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--shadow)}
+
+.msg-row{display:flex;flex-direction:column;gap:4px;animation:msg-appear .2s ease}
+@keyframes msg-appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.msg-label{
+  font-family:'Cinzel',serif;
+  font-size:9px;letter-spacing:1px;
+  text-transform:uppercase;
+  padding:0 4px;
+}
+.msg-label-bot{color:var(--teal2);margin-left:2px}
+.msg-label-user{color:var(--ember);text-align:right;margin-right:2px}
+
+.bubble{
+  padding:10px 14px;
+  border-radius:3px;
+  font-size:14px;
+  line-height:1.6;
+  max-width:90%;
+}
+.bubble-bot{
+  background:rgba(13,122,122,.12);
+  border:1px solid rgba(0,229,255,.1);
+  border-left:2px solid var(--teal2);
+  color:var(--silver);
+  align-self:flex-start;
+}
+.bubble-user{
+  background:rgba(180,74,42,.12);
+  border:1px solid rgba(212,105,30,.15);
+  border-right:2px solid var(--ember);
+  color:var(--ghost);
+  align-self:flex-end;
+  text-align:right;
+}
+
+/* Typing indicator */
+.typing-row{
+  display:none;
+  align-items:center;gap:6px;
+  padding:8px 14px;
+  background:rgba(13,122,122,.1);
+  border:1px solid rgba(0,229,255,.08);
+  border-left:2px solid var(--teal2);
+  border-radius:3px;
+  width:fit-content;
+}
+.typing-row.show{display:flex}
+.typing-dot{
+  width:5px;height:5px;
+  background:var(--teal2);border-radius:50%;
+  animation:typing-bounce .9s ease-in-out infinite;
+  box-shadow:0 0 4px var(--teal2);
+}
+.typing-dot:nth-child(2){animation-delay:.15s}
+.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes typing-bounce{
+  0%,60%,100%{transform:translateY(0)}
+  30%{transform:translateY(-6px)}
+}
+
+/* Input row */
+.chat-input-zone{
+  padding:14px 16px;
+  border-top:1px solid rgba(0,229,255,.07);
+  background:rgba(0,5,10,.5);
+  flex-shrink:0;
+}
+.chat-input-row{display:flex;gap:8px;align-items:flex-end}
+#eldritch-input{
+  flex:1;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(0,229,255,.12);
+  border-radius:2px;
+  padding:10px 14px;
+  font-family:'Crimson Pro',serif;
+  font-size:14px;
+  color:var(--silver);
+  outline:none;
+  resize:none;
+  min-height:40px;max-height:100px;
+  transition:border-color .2s;
+  line-height:1.4;
+}
+#eldritch-input::placeholder{color:var(--mist);font-style:italic}
+#eldritch-input:focus{border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.02)}
+
+.send-btn{
+  width:40px;height:40px;
+  background:rgba(0,229,255,.1);
+  border:1px solid rgba(0,229,255,.25);
+  border-radius:2px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all .2s;
+  color:var(--ichor);
+}
+.send-btn:hover{background:rgba(0,229,255,.2);box-shadow:var(--glow-cyan)}
+.send-btn:active{transform:scale(.9)}
+.send-btn svg{width:16px;height:16px;fill:currentColor}
+
+.chat-hint{
+  font-size:11px;color:var(--dim);
+  margin-top:8px;
+  font-style:italic;
+  font-family:'IM Fell English',serif;
+}
+
+/* ── DIVIDER RUNE ────────────────────────────────── */
+.rune-divider{
+  text-align:center;
+  padding:8px;
+  font-size:16px;
+  opacity:.2;
+  letter-spacing:12px;
+}
+
+/* ── EMPTY STATE ─────────────────────────────────── */
+.empty-state{
+  text-align:center;padding:80px 20px;
+  color:var(--fog);
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:18px;
+}
+
+/* ── MODAL ───────────────────────────────────────── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:500;
+  align-items:center;justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--deep);
+  border:1px solid rgba(0,229,255,.15);
+  border-radius:4px;
+  max-width:680px;width:100%;
+  max-height:85vh;overflow-y:auto;
+  box-shadow:0 40px 100px rgba(0,0,0,.8),var(--glow-cyan);
+  animation:modal-in .3s ease;
+}
+@keyframes modal-in{
+  from{opacity:0;transform:scale(.95) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.modal-img{
+  width:100%;height:280px;
+  object-fit:cover;
+  display:block;
+  filter:saturate(.9);
+}
+.modal-body{padding:28px 32px 32px}
+.modal-tag{
+  font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--teal2);
+  margin-bottom:8px;
+}
+.modal-name{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(20px,3vw,30px);
+  color:var(--ghost);
+  margin-bottom:4px;
+  line-height:1.2;
+}
+.modal-epithet{
+  font-family:'IM Fell English',serif;
+  font-style:italic;
+  font-size:16px;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+.modal-section{margin-bottom:18px}
+.modal-section h3{
+  font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--fog);margin-bottom:8px;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(0,229,255,.08);
+}
+.modal-section p{
+  font-size:15px;line-height:1.75;color:var(--pale);
+}
+.modal-close{
+  float:right;
+  background:none;border:none;cursor:pointer;
+  font-size:22px;color:var(--fog);
+  transition:color .2s;margin-top:-4px;
+}
+.modal-close:hover{color:var(--ichor)}
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag-pill{
+  font-family:'Cinzel',serif;
+  font-size:10px;letter-spacing:.5px;
+  padding:3px 10px;
+  border-radius:2px;
+  background:rgba(0,229,255,.06);
+  border:1px solid rgba(0,229,255,.12);
+  color:var(--pale);
+}
+.modal-ask-btn{
+  margin-top:20px;
+  background:rgba(0,229,255,.08);
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:2px;
+  padding:10px 20px;
+  font-family:'Cinzel',serif;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ichor);
+  cursor:pointer;
+  transition:all .2s;
+  width:100%;
+}
+.modal-ask-btn:hover{background:rgba(0,229,255,.15);box-shadow:var(--glow-cyan)}
+
+/* ── SCROLLBAR GLOBAL ────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--shadow);border-radius:2px}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:768px){
+  .chat-panel{width:100vw}
+  .grid-section.chat-open{margin-right:0}
+  header{padding:36px 20px 28px}
+  .nav-bar{padding:10px 16px}
+  .grid-section{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-sigil">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(0,229,255,.3)" stroke-width="1"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(0,229,255,.15)" stroke-width=".5" stroke-dasharray="4 3"/>
+      <polygon points="50,8 92,74 8,74" fill="none" stroke="rgba(0,229,255,.5)" stroke-width="1"/>
+      <polygon points="50,92 8,26 92,26" fill="none" stroke="rgba(0,229,255,.3)" stroke-width=".7"/>
+      <circle cx="50" cy="50" r="6" fill="rgba(0,229,255,.6)"/>
+      <circle cx="50" cy="50" r="3" fill="rgba(0,229,255,.9)"/>
+      <circle cx="50" cy="8"  r="2.5" fill="rgba(0,229,255,.7)"/>
+      <circle cx="92" cy="74" r="2.5" fill="rgba(0,229,255,.7)"/>
+      <circle cx="8"  cy="74" r="2.5" fill="rgba(0,229,255,.7)"/>
+    </svg>
+  </div>
+  <h1 class="title">Eldritch Dossier</h1>
+  <p class="subtitle">Compendio Enciclopédico de Criaturas Mitológicas</p>
+  <div class="sync-badge">
+    <span class="sync-dot"></span>
+    <span id="sync-text">Cargando...</span>
+  </div>
+</header>
+
+<!-- NAV BAR -->
+<nav class="nav-bar">
+  <button class="nav-btn nav-btn-primary">📖 Explorador</button>
+  <button class="nav-btn nav-btn-secondary">✍ Nueva Investigación</button>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-box" id="search-input" placeholder="Buscar criatura por nombre...">
+  </div>
+  <select class="filter-select" id="myth-filter">
+    <option value="">Todas las mitologías</option>
+    <option value="Lovecraftiana">Lovecraftiana</option>
+    <option value="Latinoamericano">Folclore Latinoamericano</option>
+    <option value="Folclore">Folclore Regional</option>
+  </select>
+  <select class="filter-select" id="danger-filter">
+    <option value="">Todos los niveles de peligro</option>
+    <option value="Bajo">Bajo</option>
+    <option value="Medio">Medio</option>
+    <option value="Alto">Alto</option>
+    <option value="Extremo">Extremo</option>
+    <option value="Muy Alto">Muy Alto</option>
+    <option value="Absoluto">Absoluto</option>
+  </select>
+  <button class="chat-toggle-btn" id="chat-toggle">
+    <span class="chat-pulse"></span>
+    🜏 Consultar al Oráculo
+    <span class="chat-badge" id="chat-badge">0</span>
+  </button>
+</nav>
+
+<!-- MAIN -->
+<div class="main-layout">
+  <section class="grid-section" id="grid-section">
+    <div class="section-header">
+      <h2 id="grid-label">Criaturas catalogadas</h2>
+    </div>
+    <div class="creatures-grid" id="creatures-grid">
+      <!-- cards via JS -->
+    </div>
+  </section>
+
+  <!-- CHAT PANEL -->
+  <aside class="chat-panel" id="chat-panel">
+    <div class="chat-header">
+      <div class="chat-header-top">
+        <span class="chat-title">🜏 Oráculo del Dossier</span>
+        <button class="chat-close" id="chat-close" title="Cerrar">✕</button>
+      </div>
+      <div class="session-strip">
+        <div class="session-avatar" id="sess-avatar">?</div>
+        <div>
+          <div class="session-info">Sesión: <strong id="sess-name">Investigador anónimo</strong></div>
+          <div class="session-id" id="sess-id">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg-row">
+        <span class="msg-label msg-label-bot">Oráculo</span>
+        <div class="bubble bubble-bot">
+          Saludos, investigador. Soy el guardián del Eldritch Dossier.<br><br>
+          Puedo registrar nuevos pedidos o responder tus consultas sobre las criaturas del compendio. ¿Cómo puedo asistirte?
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-row" id="typing-row">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+
+    <div class="chat-input-zone">
+      <div class="chat-input-row">
+        <textarea id="eldritch-input" rows="1" placeholder="Escribe tu consulta al oráculo..."></textarea>
+        <button class="send-btn" id="send-btn" title="Enviar">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+        </button>
+      </div>
+      <div class="chat-hint">Presiona Enter para enviar · Shift+Enter para nueva línea</div>
+    </div>
+  </aside>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modal-content">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  CONFIG — solo cambia esta línea
+// ═══════════════════════════════════════════════════
+const WEBHOOK = 'https://shadowblack09.app.n8n.cloud/webhook/4ef8025d-2a5c-43ae-8bc2-a1a2a37fdd52/chat';
+
+// ═══════════════════════════════════════════════════
+//  DATA — Criaturas del Dossier
+// ═══════════════════════════════════════════════════
+const CREATURES = [
+  {
+    id:1, name:'El Chupacabras', epithet:'El Depredador de Ganado',
+    mythology:'Hispanoamericana — Criptozoología / Leyenda Urbana',
+    origin:'Puerto Rico / Latinoamérica', period:'Siglo XX',
+    danger:'Alto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Chupacabra_real.jpg/640px-Chupacabra_real.jpg',
+    description:'Criatura reptiliana o canina de origen incierto que ataca ganado drenando su sangre. Avistada desde 1995 en Puerto Rico y posteriormente en todo el continente americano.',
+    abilities:['Succión de sangre','Sigilo nocturno','Velocidad sobrenatural'],
+    tags:['Criptido','Nocturno','Reptiliano','Sanguinario']
+  },
+  {
+    id:2, name:'Cthulhu', epithet:'El Gran Cthulhu',
+    mythology:'Mitos de Cthulhu — Lovecraftiana',
+    origin:'R\'lyeh (Océano Pacífico)', period:'Antes de la historia humana',
+    danger:'Absoluto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Cthulhu_sketch_by_Lovecraft.jpg/640px-Cthulhu_sketch_by_Lovecraft.jpg',
+    description:'Entidad cósmica de poder incalculable que yace en sueño eterno en la ciudad sumergida de R\'lyeh. Su mera existencia corrupta la mente de los humanos sensibles.',
+    abilities:['Influencia onírica','Telepatía cósmica','Forma colosal','Inmortalidad'],
+    tags:['Gran Antiguo','Cósmico','R\'lyeh','Lovecraft','Aboluto']
+  },
+  {
+    id:3, name:'El Familiar', epithet:'El Perro del Diablo',
+    mythology:'Noroeste Argentino — Folclore Regional',
+    origin:'Argentina', period:'Colonial / Folklore vivo',
+    danger:'Muy Alto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Black_dog_silhouette.svg/640px-Black_dog_silhouette.svg.png',
+    description:'Perro negro descomunal que custodia tesoros enterrados y sirve de compañero a aquellos que hacen pactos con el diablo. Su mirada paraliza al incauto.',
+    abilities:['Pacto diabólico','Guardia de tesoros','Mirada paralizante','Metamorfosis'],
+    tags:['Perro','Diabólico','Argentina','Tesoro']
+  },
+  {
+    id:4, name:'Yog-Sothoth', epithet:'La Llave y la Puerta',
+    mythology:'Mitos de Cthulhu — Lovecraftiana',
+    origin:'Exterior al cosmos conocido', period:'Antes del tiempo',
+    danger:'Absoluto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Yog-Sothoth_by_Nottsuo.jpg/640px-Yog-Sothoth_by_Nottsuo.jpg',
+    description:'Omnisciente entidad que existe simultáneamente en todos los tiempos y espacios. Es la Llave y la Puerta: conoce los secretos de todos los universos pero su conocimiento destruye la mente humana.',
+    abilities:['Omnisciencia temporal','Existencia multidimensional','Corrupción mental','Invocación de Shoggoths'],
+    tags:['Divinidad Exterior','Omnisciente','Lovecraft','Cósmico']
+  },
+  {
+    id:5, name:'Dagon', epithet:'El Padre de los Profundos',
+    mythology:'Mitos de Cthulhu — Lovecraftiana / Filistea',
+    origin:'Océanos primordiales', period:'Antigüedad / Moderno',
+    danger:'Extremo',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Dagon_relief_Louvre_AO_11447.jpg/640px-Dagon_relief_Louvre_AO_11447.jpg',
+    description:'Dios marino adorado tanto por los antiguos filisteos como por los Profundos lovecraftianos. Rige los abismos oceánicos y conduce la transformación de los humanos en Profundos.',
+    abilities:['Control oceánico','Liderazgo de Profundos','Biotransformación','Respiración acuática'],
+    tags:['Marino','Profundos','Lovecraft','Antiguo','Filisteo']
+  },
+  {
+    id:6, name:'Shub-Niggurath', epithet:'La Cabra Negra de los Bosques',
+    mythology:'Mitos de Cthulhu — Lovecraftiana',
+    origin:'Bosques primordiales del cosmos', period:'Antes del tiempo',
+    danger:'Absoluto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Shub-Niggurath_by_Nottsuo.jpg/640px-Shub-Niggurath_by_Nottsuo.jpg',
+    description:'Divinidad de la fertilidad oscura y la procreación abominable. Madre de los Mil Pequeños. Su culto celebra la vida y la muerte como ciclos del caos primordial.',
+    abilities:['Engendrar Pequeños','Fertilidad oscura','Culto masivo','Corrupción vegetal'],
+    tags:['Gran Antiguo','Fertilidad','Lovecraft','Mil Pequeños']
+  },
+  {
+    id:7, name:'Hastur', epithet:'El Innombrable',
+    mythology:'Mitos de Cthulhu — Lovecraftiana / Derleth',
+    origin:'Carcosa / Hyades', period:'Antes del tiempo',
+    danger:'Absoluto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/King_in_Yellow_Hastur.jpg/640px-King_in_Yellow_Hastur.jpg',
+    description:'El Rey de Amarillo, cuyo nombre en sí mismo atrae su atención. Vinculado a la ciudad de Carcosa y al lago de Hali, su influencia se extiende a través del arte, la locura y la literatura.',
+    abilities:['Invocación por nombre','Control de Byakhee','Influencia artística','Maldición del Signo Amarillo'],
+    tags:['Gran Antiguo','Lovecraft','Derleth','Rey Amarillo','Carcosa']
+  },
+  {
+    id:8, name:'Azathoth', epithet:'El Dios Idiota',
+    mythology:'Mitos de Cthulhu — Lovecraftiana',
+    origin:'Centro del Caos Definitivo', period:'Antes del cosmos',
+    danger:'Absoluto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Azathoth_sketch.jpg/640px-Azathoth_sketch.jpg',
+    description:'El Caos Definitivo, el Dios Ciego e Idiota que yace en el centro del universo, rodeado de flautistas danzantes. Todo el cosmos no es sino un sueño de su mente disipada.',
+    abilities:['Fundamento del cosmos','Aniquilación total','Existencia como caos','Infinitud'],
+    tags:['Divinidad Exterior','Caos','Lovecraft','Centro del Cosmos','Absoluto']
+  },
+  {
+    id:9, name:'Yithianos', epithet:'La Gran Raza de Yith',
+    mythology:'Mitos de Cthulhu — Lovecraftiana',
+    origin:'Yith / Tierra primordial', period:'500 millones a.C.',
+    danger:'Alto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Great_Race_of_Yith.jpg/640px-Great_Race_of_Yith.jpg',
+    description:'Raza alienígena con la capacidad única de intercambiar mentes a través del tiempo y el espacio. Construyeron una civilización colosal y recopilaron el conocimiento de todas las eras.',
+    abilities:['Intercambio mental temporal','Viaje interdimensional','Conocimiento omnipérico','Tecnología avanzada'],
+    tags:['Raza alienígena','Viaje temporal','Lovecraft','Conocimiento']
+  },
+  {
+    id:10, name:'Tsathoggua', epithet:'El Durmiente de N\'kai',
+    mythology:'Mitos de Cthulhu — Hiperbórea / Clark Ashton Smith',
+    origin:'Saturno / N\'kai subterráneo', period:'Antes de la humanidad',
+    danger:'Extremo',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Tsathoggua.jpg/640px-Tsathoggua.jpg',
+    description:'Dios-sapo dormilón y antiguo, adorado en la era hiperbórea. A pesar de su apariencia indolente, posee un poder cósmico formidable y sus Formless Spawns son letales.',
+    abilities:['Engendrar Spawns informes','Sopor mágico','Bendición de N\'kai','Resistencia cósmica'],
+    tags:['Gran Antiguo','Hiperbórea','Clark Ashton Smith','Sapo','Durmiente']
+  },
+  {
+    id:11, name:'Nyarlathotep', epithet:'El Caos Reptante',
+    mythology:'Mitos de Cthulhu — Lovecraftiana',
+    origin:'Exterior al cosmos', period:'Antes del tiempo',
+    danger:'Absoluto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Nyarlathotep.jpg/640px-Nyarlathotep.jpg',
+    description:'El mensajero y alma de los Dioses Exteriores. A diferencia del resto, camina entre los hombres tomando mil formas, trayendo caos y destrucción con propósito y deleite perverso.',
+    abilities:['Mil formas','Mensajería cósmica','Manipulación humana','Corrupción intelectual'],
+    tags:['Divinidad Exterior','Lovecraft','Mensajero','Mil Formas','Engaño']
+  },
+  {
+    id:12, name:'El Sombrerón', epithet:'El Galán de la Noche',
+    mythology:'Guatemalteca / Colombiana — Folclore Latinoamericano',
+    origin:'Guatemala / Colombia', period:'Colonial / Folklore vivo',
+    danger:'Medio',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/El_Sombrer%C3%B3n.jpg/640px-El_Sombrer%C3%B3n.jpg',
+    description:'Espíritu seductor que porta un enorme sombrero negro y lleva una guitarra. Persigue a mujeres de cabello largo trenzándoselo con su magia, haciéndolas perder el apetito y el sueño.',
+    abilities:['Seducción mágica','Trenzar el cabello','Música hipnótica','Domesticar animales'],
+    tags:['Espíritu','Latinoamérica','Seductor','Guatemala','Música']
+  },
+  {
+    id:13, name:'La Llorona', epithet:'La Mujer que Llora',
+    mythology:'Hispanoamericana — Folclore Colonial / Leyendas Urbanas',
+    origin:'México / Centroamérica', period:'Colonial — Presente',
+    danger:'Alto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/La_llorona.jpg/640px-La_llorona.jpg',
+    description:'El espectro de una mujer que ahogó a sus hijos y vaga eternamente lamentándose. Su llanto anuncia la muerte de quien lo escucha, especialmente niños y hombres infieles.',
+    abilities:['Llanto mortal','Presencia espectral','Secuestro de niños','Maldición auditiva'],
+    tags:['Espectro','México','Maternidad oscura','Lamento','Colonial']
+  },
+  {
+    id:14, name:'El Silbón', epithet:'El Cobrador de Huesos',
+    mythology:'Llanos Colombo-Venezolanos — Folclore Latinoamericano',
+    origin:'Venezuela / Colombia', period:'Siglo XIX — Presente',
+    danger:'Muy Alto',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/El_Silb%C3%B3n_-_Venezuelan_legend.jpg/640px-El_Silb%C3%B3n_-_Venezuelan_legend.jpg',
+    description:'Espíritu alto como los árboles que carga un costal con los huesos de sus víctimas. Su silbido cercano indica que está lejos; cuando se escucha lejano, la muerte es inminente.',
+    abilities:['Silbido invertido','Carga de huesos','Talla sobrehumana','Maldición del parricide'],
+    tags:['Espíritu','Venezuela','Colombia','Llanos','Silbido','Huesos']
+  }
+];
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let sessionId   = 'inv-' + Math.random().toString(36).slice(2,9);
+let guestName   = 'Investigador anónimo';
+let unread      = 0;
+let chatOpen    = false;
+let currentCreature = null;
+
+// ═══════════════════════════════════════════════════
+//  UI HELPERS
+// ═══════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+const gridEl     = $('creatures-grid');
+const messagesEl = $('chat-messages');
+const typingEl   = $('typing-row');
+const inputEl    = $('eldritch-input');
+const panelEl    = $('chat-panel');
+const gridSection= $('grid-section');
+
+function dangerClass(d){
+  const map={'Bajo':'bajo','Medio':'medio','Alto':'alto','Extremo':'extremo','Muy Alto':'muy-alto','Absoluto':'absoluto'};
+  return 'danger-'+(map[d]||'medio');
+}
+
+function renderGrid(list){
+  gridEl.innerHTML='';
+  if(!list.length){
+    gridEl.innerHTML='<div class="empty-state">Los archivos del dossier están vacíos…<br><em>o quizás ocultos entre sombras.</em></div>';
+    return;
+  }
+  list.forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.style.animationDelay=(i*.05)+'s';
+    card.innerHTML=`
+      <img class="card-img" src="${c.img}" alt="${c.name}" loading="lazy"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%230d1420%22 width=%22400%22 height=%22300%22/><text fill=%22%23253348%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 font-size=%2248%22>🜏</text></svg>'">
+      <span class="danger-ribbon ${dangerClass(c.danger)}">${c.danger}</span>
+      <div class="card-body">
+        <div class="card-name">${c.name}</div>
+        <div class="card-origin">${c.mythology}</div>
+      </div>`;
+    card.addEventListener('click',()=>openModal(c));
+    gridEl.appendChild(card);
+  });
+  $('grid-label').textContent=`${list.length} criatura${list.length!==1?'s':''} catalogada${list.length!==1?'s':''}`;
+  $('sync-text').textContent=`✅ Sincronizado: ${CREATURES.length} criaturas activas`;
+}
+
+function filterCreatures(){
+  const q    = $('search-input').value.toLowerCase();
+  const myth = $('myth-filter').value.toLowerCase();
+  const dng  = $('danger-filter').value;
+  return CREATURES.filter(c=>{
+    const matchQ   = !q || c.name.toLowerCase().includes(q) || c.mythology.toLowerCase().includes(q);
+    const matchM   = !myth || c.mythology.toLowerCase().includes(myth);
+    const matchD   = !dng || c.danger===dng;
+    return matchQ && matchM && matchD;
+  });
+}
+
+// ── MODAL ────────────────────────────────────────
+function openModal(c){
+  currentCreature = c;
+  const mc=$('modal-content');
+  mc.innerHTML=`
+    <img class="modal-img" src="${c.img}" alt="${c.name}"
+         onerror="this.style.display='none'">
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-tag">${c.origin} · ${c.period}</div>
+      <div class="modal-name">${c.name}</div>
+      <div class="modal-epithet">${c.epithet}</div>
+      <div class="modal-section">
+        <h3>Mitología</h3>
+        <p>${c.mythology}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Historia</h3>
+        <p>${c.description}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Habilidades conocidas</h3>
+        <div class="tags-row">${c.abilities.map(a=>`<span class="tag-pill">${a}</span>`).join('')}</div>
+      </div>
+      <div class="modal-section">
+        <h3>Clasificación</h3>
+        <div class="tags-row">
+          <span class="danger-ribbon ${dangerClass(c.danger)}" style="position:static">${c.danger}</span>
+          ${c.tags.map(t=>`<span class="tag-pill">${t}</span>`).join('')}
+        </div>
+      </div>
+      <button class="modal-ask-btn" onclick="askAbout('${c.name.replace(/'/g,"\\'")}')">
+        🜏 Consultar al Oráculo sobre ${c.name}
+      </button>
+    </div>`;
+  $('modal').classList.add('open');
+}
+function closeModal(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+
+function askAbout(name){
+  closeModal();
+  openChat();
+  setTimeout(()=>{
+    inputEl.value = `Cuéntame más sobre ${name}`;
+    inputEl.focus();
+  },400);
+}
+
+// ── CHAT PANEL ───────────────────────────────────
+function openChat(){
+  chatOpen=true;
+  panelEl.classList.add('open');
+  gridSection.classList.add('chat-open');
+  $('chat-toggle').style.background='rgba(0,229,255,.15)';
+  unread=0;
+  $('chat-badge').textContent='0';
+  $('chat-badge').classList.remove('show');
+}
+function closeChat(){
+  chatOpen=false;
+  panelEl.classList.remove('open');
+  gridSection.classList.remove('chat-open');
+  $('chat-toggle').style.background='';
+}
+$('chat-toggle').addEventListener('click',()=>chatOpen?closeChat():openChat());
+$('chat-close').addEventListener('click',closeChat);
+
+function scrollChat(){messagesEl.scrollTop=messagesEl.scrollHeight}
+
+function detectName(txt){
+  const m=txt.match(/(?:me llamo|soy|mi nombre es)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ\s]+?)(?:\s*[.,!?]|$)/i);
+  return m?m[1].trim():null;
+}
+function updateSession(name){
+  guestName=name;
+  $('sess-name').textContent=name;
+  $('sess-avatar').textContent=name.charAt(0).toUpperCase();
+  $('sess-id').textContent='ID: '+sessionId;
+}
+
+function addMsg(text,role){
+  const row=document.createElement('div');
+  row.className='msg-row';
+  const label=document.createElement('span');
+  label.className='msg-label '+(role==='user'?'msg-label-user':'msg-label-bot');
+  label.textContent=role==='user'?guestName:'Oráculo';
+  const bubble=document.createElement('div');
+  bubble.className='bubble '+(role==='user'?'bubble-user':'bubble-bot');
+  bubble.textContent=text;
+  row.appendChild(label);
+  row.appendChild(bubble);
+  messagesEl.appendChild(row);
+  scrollChat();
+  if(role==='bot'&&!chatOpen){
+    unread++;
+    $('chat-badge').textContent=unread;
+    $('chat-badge').classList.add('show');
+  }
+}
+
+function setTyping(on){
+  typingEl.classList.toggle('show',on);
+  if(on)scrollChat();
+}
+
+async function sendMsg(){
+  const text=inputEl.value.trim();
+  if(!text)return;
+  inputEl.value='';
+  inputEl.style.height='auto';
+
+  const found=detectName(text);
+  if(found)updateSession(found);
+
+  addMsg(text,'user');
+  setTyping(true);
+
+  try{
+    const res=await fetch(WEBHOOK,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        chatInput:text,
+        sessionId,
+        clientName:guestName,
+        canal:'web',
+        context: currentCreature?`Criatura actual en pantalla: ${currentCreature.name}`:''
+      })
+    });
+    setTyping(false);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const reply=data.output||data.message||data.text||data.response
+      ||(Array.isArray(data)&&(data[0]?.output||data[0]?.text))
+      ||'El Oráculo guarda silencio…';
+    addMsg(reply,'bot');
+  }catch(err){
+    setTyping(false);
+    addMsg('⚠ El canal con el Oráculo se ha interrumpido. Verifica que el flujo en n8n esté activo y publicado.','bot');
+    console.error(err);
+  }
+}
+
+$('send-btn').addEventListener('click',sendMsg);
+inputEl.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}
+});
+inputEl.addEventListener('input',function(){
+  this.style.height='auto';
+  this.style.height=Math.min(this.scrollHeight,100)+'px';
+});
+
+// ── SEARCH & FILTER ──────────────────────────────
+$('search-input').addEventListener('input',()=>renderGrid(filterCreatures()));
+$('myth-filter').addEventListener('change',()=>renderGrid(filterCreatures()));
+$('danger-filter').addEventListener('change',()=>renderGrid(filterCreatures()));
+
+// ── INIT ──────────────────────────────────────────
+updateSession(guestName);
+renderGrid(CREATURES);
+</script>
+</body>
+</html>
